@@ -83,7 +83,7 @@ export function VelocityMarquee() {
     <div
       ref={wrapperRef}
       aria-hidden="true"
-      className="-mx-4 overflow-hidden border-y-2 border-[#111827] bg-[#FACC15] py-3 sm:-mx-6 sm:py-3.5"
+      className="w-full max-w-full overflow-hidden rounded-xl border-2 border-[#111827] bg-[#FACC15] py-3 sm:py-3.5"
     >
       <div
         ref={trackRef}

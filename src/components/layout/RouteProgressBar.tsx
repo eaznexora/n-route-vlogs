@@ -24,7 +24,7 @@ export function RouteProgressBar() {
 
     const ctx = gsap.context(() => {
       gsap.set(barRef.current, { scaleX: 0, transformOrigin: "left center" });
-      gsap.set(markerRef.current, { left: "0%" });
+      gsap.set(markerRef.current, { left: "3%" });
 
       ScrollTrigger.create({
         trigger: document.documentElement,
@@ -34,7 +34,7 @@ export function RouteProgressBar() {
         onUpdate: (self) => {
           const p = self.progress;
           gsap.set(barRef.current, { scaleX: p });
-          gsap.set(markerRef.current, { left: `${p * 100}%` });
+          gsap.set(markerRef.current, { left: `${3 + p * 94}%` });
         },
       });
     });
@@ -43,7 +43,7 @@ export function RouteProgressBar() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="relative h-[3px] w-full bg-gray-200">
+    <div aria-hidden="true" className="relative h-[3px] w-full overflow-x-clip bg-gray-200">
       <div ref={barRef} className="h-full w-full origin-left bg-[#FACC15]" />
       <div
         ref={markerRef}

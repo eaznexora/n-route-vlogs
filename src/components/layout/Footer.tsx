@@ -67,7 +67,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6 sm:pt-12">
         {/* Top Banner CTA inside Footer */}
         <RevealBlock>
-          <div className="rounded-2xl border-2 border-[#111827] bg-[#FACC15] p-5 shadow-[5px_5px_0px_#111827] sm:p-8 sm:shadow-[6px_6px_0px_#111827]">
+          <div className="rounded-2xl border-2 border-[#111827] bg-[#FACC15] p-5 shadow-[4px_4px_0px_#111827] sm:p-8 sm:shadow-[6px_6px_0px_#111827]">
             <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center lg:gap-6">
               <div className="max-w-2xl">
                 <p className="font-mono text-[11px] font-extrabold uppercase tracking-widest text-[#111827] sm:text-xs">
@@ -111,7 +111,7 @@ export function Footer() {
           className="mt-10 grid gap-8 sm:mt-12 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4"
         >
           {/* Column 1: Brand Bio + Socials */}
-          <div data-footer-col className="opacity-0 translate-y-6">
+          <div data-footer-col className="opacity-0 translate-y-6 min-w-0">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-[#111827] bg-[#FACC15] text-[#111827]">
                 <CarTaxiFront className="h-5 w-5" />
@@ -160,7 +160,7 @@ export function Footer() {
           </div>
 
           {/* Column 2: Explore Pages */}
-          <div data-footer-col className="opacity-0 translate-y-6">
+          <div data-footer-col className="opacity-0 translate-y-6 min-w-0">
             <h3 className="font-mono text-xs font-extrabold uppercase tracking-wider text-[#111827]">
               Explore Pages
             </h3>
@@ -209,7 +209,7 @@ export function Footer() {
           </div>
 
           {/* Column 3: Active Corridors */}
-          <div data-footer-col className="opacity-0 translate-y-6">
+          <div data-footer-col className="opacity-0 translate-y-6 min-w-0">
             <h3 className="font-mono text-xs font-extrabold uppercase tracking-wider text-[#111827]">
               Active Corridors
             </h3>
@@ -254,7 +254,7 @@ export function Footer() {
           </div>
 
           {/* Column 4: Creator Contact / Collaborations */}
-          <div data-footer-col className="opacity-0 translate-y-6">
+          <div data-footer-col className="opacity-0 translate-y-6 min-w-0">
             <h3 className="font-mono text-xs font-extrabold uppercase tracking-wider text-[#111827]">
               Creator &amp; Collabs
             </h3>
@@ -286,7 +286,7 @@ export function Footer() {
             </p>
             <p
               aria-label="N-Route Vlogs"
-              className="mt-2 select-none text-[clamp(2.25rem,9.5vw,7.5rem)] font-black leading-[0.9] tracking-tighter text-[#111827]"
+              className="mt-2 select-none text-[clamp(1.9rem,9vw,7.5rem)] font-black leading-[0.9] tracking-tighter text-[#111827]"
             >
               N-ROUTE{" "}
               <span className="text-[#FACC15] [-webkit-text-stroke:2px_#111827]">

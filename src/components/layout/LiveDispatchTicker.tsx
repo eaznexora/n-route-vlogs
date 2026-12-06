@@ -20,7 +20,7 @@ export function LiveDispatchTicker({ items }: { items?: UpdateItem[] }) {
     <div
       role="region"
       aria-label="Live Mumbai Dispatch Ticker"
-      className="relative z-50 h-9 border-b border-gray-900 bg-[#111827] text-white"
+      className="relative z-50 h-9 w-full max-w-full overflow-hidden border-b border-gray-900 bg-[#111827] text-white"
     >
       <div className="mx-auto flex h-full max-w-7xl items-center">
         {/* Breaking Badge */}
@@ -35,7 +35,7 @@ export function LiveDispatchTicker({ items }: { items?: UpdateItem[] }) {
         </div>
 
         {/* Scrolling Alerts */}
-        <div className="ticker-group relative flex h-full flex-1 items-center overflow-hidden">
+        <div className="ticker-group relative flex h-full min-w-0 flex-1 items-center overflow-hidden">
           <div className="animate-ticker items-center gap-7 px-4">
             {loopItems.map((item, idx) => (
               <Link

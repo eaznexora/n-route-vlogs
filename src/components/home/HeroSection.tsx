@@ -195,7 +195,7 @@ export function HeroSection({
       >
         <div className="grid items-center gap-7 lg:grid-cols-12 lg:gap-12">
           {/* Left 7 Columns: Engineering-to-Street Story */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div
               ref={kickerRef}
               className="inline-flex flex-wrap items-center gap-2"
@@ -285,7 +285,7 @@ export function HeroSection({
           </div>
 
           {/* Right 5 Columns: Flush-Bottom Pedestal Cutout + Separate Parallax Wrapper */}
-          <div className="relative lg:col-span-5">
+          <div className="relative min-w-0 lg:col-span-5">
             {/* Top-Left Floating Credential Badge */}
             <div
               ref={topBadgeRef}
@@ -298,7 +298,7 @@ export function HeroSection({
             </div>
 
             {/* Yellow Pedestal Frame with Flush Bottom (pb-0) */}
-            <div className="relative flex items-end justify-center overflow-hidden rounded-2xl border-2 border-[#111827] bg-[#FACC15] pt-4 pb-0 shadow-[6px_6px_0px_#111827] sm:pt-6 sm:shadow-[8px_8px_0px_#111827]">
+            <div className="relative flex items-end justify-center overflow-hidden rounded-2xl border-2 border-[#111827] bg-[#FACC15] pt-4 pb-0 shadow-[4px_4px_0px_#111827] sm:pt-6 sm:shadow-[8px_8px_0px_#111827]">
               {/* Diagonal Route-Map & Grid Backdrop */}
               <svg
                 aria-hidden="true"

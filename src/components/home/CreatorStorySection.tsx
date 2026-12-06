@@ -174,7 +174,7 @@ export function CreatorStorySection() {
     <section
       ref={sectionRef}
       aria-label="Why an Engineer Took the Driver's Seat"
-      className="rounded-2xl border-2 border-[#111827] bg-white p-4 shadow-[5px_5px_0px_#111827] sm:p-10 sm:shadow-[6px_6px_0px_#111827]"
+      className="min-w-0 rounded-2xl border-2 border-[#111827] bg-white p-4 shadow-[4px_4px_0px_#111827] sm:p-10 sm:shadow-[6px_6px_0px_#111827]"
     >
       <div className="border-b border-gray-200 pb-4 sm:pb-5">
         <span className="inline-block rounded border border-[#111827] bg-[#FACC15] px-2.5 py-0.5 font-mono text-[11px] font-extrabold uppercase tracking-widest text-[#111827]">
@@ -229,7 +229,7 @@ export function CreatorStorySection() {
               <article
                 key={beat.number}
                 data-story-beat
-                className="opacity-0 translate-y-6 group relative flex h-full flex-col justify-between rounded-xl border border-gray-200 bg-[#FAF9F6] p-4 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-gray-900 hover:bg-white hover:shadow-[5px_5px_0px_#111827] sm:p-5"
+                className="opacity-0 translate-y-6 group relative flex h-full min-w-0 flex-col justify-between rounded-xl border border-gray-200 bg-[#FAF9F6] p-4 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-gray-900 hover:bg-white hover:shadow-[5px_5px_0px_#111827] sm:p-5"
               >
                 <span
                   data-milestone-dot

@@ -89,7 +89,7 @@ export function SeriesShowcase() {
               <article
                 key={series.id}
                 data-series-card
-                className="opacity-0 translate-y-6 group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-200 ease-out hover:-translate-y-1 hover:border-gray-900 hover:shadow-[5px_5px_0px_#111827]"
+                className="opacity-0 translate-y-6 group flex min-w-0 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-200 ease-out hover:-translate-y-1 hover:border-gray-900 hover:shadow-[4px_4px_0px_#111827] sm:hover:shadow-[5px_5px_0px_#111827]"
               >
                 <span
                   aria-hidden="true"

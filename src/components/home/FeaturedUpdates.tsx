@@ -104,10 +104,10 @@ export function FeaturedUpdates({ updates }: { updates?: UpdateItem[] }) {
         actionHref="/updates"
       />
 
-      <div ref={gridRef} className="grid gap-5 lg:grid-cols-12 lg:gap-6">
+      <div ref={gridRef} className="grid min-w-0 gap-5 lg:grid-cols-12 lg:gap-6">
         <article
           data-update-card
-          className="opacity-0 translate-y-6 group flex flex-col overflow-hidden rounded-xl border-2 border-[#111827] bg-white shadow-[4px_4px_0px_#111827] transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-[6px_6px_0px_#111827] lg:col-span-7"
+          className="opacity-0 translate-y-6 group flex min-w-0 flex-col overflow-hidden rounded-xl border-2 border-[#111827] bg-white shadow-[3px_3px_0px_#111827] transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-[6px_6px_0px_#111827] sm:shadow-[4px_4px_0px_#111827] lg:col-span-7"
         >
           <Link
             href={`/updates/${lead.slug}`}
@@ -130,29 +130,29 @@ export function FeaturedUpdates({ updates }: { updates?: UpdateItem[] }) {
             </span>
           </Link>
 
-          <div className="flex flex-1 flex-col justify-between p-4 sm:p-6">
-            <div>
-              <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] font-semibold text-[#4B5563] sm:text-xs">
-                <span className="inline-flex items-center gap-1 text-[#111827]">
-                  <MapPin className="h-3.5 w-3.5 text-[#DC2626]" />
-                  {lead.location}
+          <div className="flex min-w-0 flex-1 flex-col justify-between p-4 sm:p-6">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-semibold text-[#4B5563] sm:text-xs">
+                <span className="inline-flex min-w-0 items-center gap-1 text-[#111827]">
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#DC2626]" />
+                  <span className="break-words">{lead.location}</span>
                 </span>
-                <span className="inline-flex items-center gap-1">
+                <span className="inline-flex shrink-0 items-center gap-1">
                   <Clock className="h-3.5 w-3.5" />
                   {formatTimestamp(lead.publishedAt)}
                 </span>
               </div>
 
-              <h3 className="mt-3 text-xl font-black leading-snug text-[#111827] group-hover:underline sm:text-2xl">
+              <h3 className="mt-3 break-words text-lg font-black leading-snug text-[#111827] group-hover:underline sm:text-2xl">
                 <Link href={`/updates/${lead.slug}`}>{lead.title}</Link>
               </h3>
 
-              <p className="mt-2.5 text-sm leading-relaxed text-[#4B5563] sm:text-base">
+              <p className="mt-2.5 break-words text-sm leading-relaxed text-[#4B5563] sm:text-base">
                 {lead.summary}
               </p>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 pt-4">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-gray-200 pt-4">
               <a
                 href={getWhatsAppShareUrl(lead)}
                 target="_blank"
@@ -174,15 +174,15 @@ export function FeaturedUpdates({ updates }: { updates?: UpdateItem[] }) {
           </div>
         </article>
 
-        <div className="flex flex-col gap-4 sm:gap-5 lg:col-span-5">
+        <div className="flex min-w-0 flex-col gap-4 sm:gap-5 lg:col-span-5">
           {sideStories.map((story) => (
             <article
               key={story._id}
               data-update-card
-              className="opacity-0 translate-y-6 group flex flex-1 flex-col justify-between rounded-xl border border-gray-200 bg-white p-4 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-gray-900 hover:shadow-[5px_5px_0px_#111827] sm:p-5"
+              className="opacity-0 translate-y-6 group flex min-w-0 flex-1 flex-col justify-between rounded-xl border border-gray-200 bg-white p-4 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-gray-900 hover:shadow-[4px_4px_0px_#111827] sm:p-5 sm:hover:shadow-[5px_5px_0px_#111827]"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
                     className={cn(
                       "rounded border px-2 py-0.5 font-mono text-[11px] font-extrabold uppercase tracking-wider",
@@ -191,22 +191,22 @@ export function FeaturedUpdates({ updates }: { updates?: UpdateItem[] }) {
                   >
                     {story.severity}
                   </span>
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#4B5563]">
+                  <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-medium text-[#4B5563]">
                     <Clock className="h-3 w-3" />
                     {formatTimestamp(story.publishedAt)}
                   </span>
                 </div>
 
-                <h3 className="mt-3 text-lg font-extrabold leading-snug text-[#111827] group-hover:underline">
+                <h3 className="mt-3 break-words text-base font-extrabold leading-snug text-[#111827] group-hover:underline sm:text-lg">
                   <Link href={`/updates/${story.slug}`}>{story.title}</Link>
                 </h3>
 
-                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#4B5563]">
+                <p className="mt-2 line-clamp-2 break-words text-sm leading-relaxed text-[#4B5563]">
                   {story.summary}
                 </p>
               </div>
 
-              <div className="mt-4 flex items-center justify-between gap-2 border-t border-gray-200 pt-3">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-gray-200 pt-3">
                 <span className="inline-flex min-w-0 items-center gap-1 truncate font-mono text-[11px] font-semibold text-[#111827]">
                   <MapPin className="h-3.5 w-3.5 shrink-0 text-[#DC2626]" />
                   <span className="truncate">{story.location}</span>

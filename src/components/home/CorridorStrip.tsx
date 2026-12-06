@@ -78,14 +78,14 @@ export function CorridorStrip() {
       {/* Horizontal scroll-snap on narrow mobile screens, 4-col grid on desktop */}
       <div
         ref={stripRef}
-        className="flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0 lg:grid-cols-4"
+        className="flex w-full max-w-full snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0 lg:grid-cols-4"
       >
         {ROUTE_CORRIDORS.map((route) => (
           <Link
             key={route.id}
             href="/routes"
             data-corridor-card
-            className="opacity-0 translate-y-6 group flex min-w-[265px] shrink-0 snap-start flex-col justify-between rounded-xl border border-gray-200 bg-white p-4 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-gray-900 hover:shadow-[5px_5px_0px_#111827] active:scale-[0.98] sm:min-w-0 sm:shrink"
+            className="opacity-0 translate-y-6 group flex min-w-[250px] shrink-0 snap-start flex-col justify-between rounded-xl border border-gray-200 bg-white p-4 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-gray-900 hover:shadow-[4px_4px_0px_#111827] active:scale-[0.98] sm:min-w-0 sm:shrink sm:hover:shadow-[5px_5px_0px_#111827]"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
