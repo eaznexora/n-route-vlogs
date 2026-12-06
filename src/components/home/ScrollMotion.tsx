@@ -23,39 +23,38 @@ export function RevealBlock({
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !ref.current
-    ) {
+    const el = ref.current;
+    if (!el) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.classList.remove("opacity-0", "translate-y-6");
       return;
     }
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ref.current,
-        { y: 20, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.75,
-          delay,
-          ease: "power2.out",
-          immediateRender: false,
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: ref.current,
-            start: "top 90%",
-            once: true,
-          },
-        }
-      );
+      el.classList.remove("translate-y-6");
+      gsap.set(el, { y: 24 });
+
+      gsap.to(el, {
+        opacity: 1,
+        y: 0,
+        duration: 0.85,
+        delay,
+        ease: "power2.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 86%",
+          once: true,
+        },
+      });
     }, ref);
 
     return () => ctx.revert();
   }, [delay]);
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={cn("opacity-0 translate-y-6", className)}>
       {children}
     </div>
   );
@@ -83,76 +82,51 @@ export function SectionHeaderReveal({
   const actionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !rootRef.current
-    ) {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const revealItems: HTMLElement[] = [
+      eyebrowRef.current,
+      titleRef.current,
+      actionRef.current,
+    ].filter((el): el is HTMLParagraphElement | HTMLHeadingElement | HTMLDivElement => el !== null);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      revealItems.forEach((el) => el.classList.remove("opacity-0", "translate-y-6"));
       return;
     }
 
     const ctx = gsap.context(() => {
-      const targets = [eyebrowRef.current, titleRef.current].filter(Boolean);
+      revealItems.forEach((el) => el.classList.remove("translate-y-6"));
+      gsap.set(revealItems, { y: 24 });
 
-      if (targets.length > 0) {
-        gsap.fromTo(
-          targets,
-          { y: 20, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.75,
-            stagger: 0.1,
-            ease: "power2.out",
-            immediateRender: false,
-            clearProps: "transform",
-            scrollTrigger: {
-              trigger: rootRef.current,
-              start: "top 90%",
-              once: true,
-            },
-          }
-        );
-      }
+      gsap.to(revealItems, {
+        opacity: 1,
+        y: 0,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: "power2.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: root,
+          start: "top 86%",
+          once: true,
+        },
+      });
 
       if (highlightRef.current) {
-        gsap.fromTo(
-          highlightRef.current,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            transformOrigin: "left center",
-            duration: 0.75,
-            delay: 0.15,
-            ease: "power2.out",
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: rootRef.current,
-              start: "top 90%",
-              once: true,
-            },
-          }
-        );
-      }
-
-      if (actionRef.current) {
-        gsap.fromTo(
-          actionRef.current,
-          { y: 14, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.65,
-            delay: 0.15,
-            ease: "power2.out",
-            immediateRender: false,
-            clearProps: "transform",
-            scrollTrigger: {
-              trigger: rootRef.current,
-              start: "top 90%",
-              once: true,
-            },
-          }
-        );
+        gsap.set(highlightRef.current, { scaleX: 0, transformOrigin: "left center" });
+        gsap.to(highlightRef.current, {
+          scaleX: 1,
+          duration: 0.75,
+          delay: 0.2,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: root,
+            start: "top 86%",
+            once: true,
+          },
+        });
       }
     }, rootRef);
 
@@ -190,7 +164,7 @@ export function SectionHeaderReveal({
           <p
             ref={eyebrowRef}
             className={cn(
-              "font-mono text-[11px] font-extrabold uppercase tracking-widest sm:text-xs",
+              "opacity-0 translate-y-6 font-mono text-[11px] font-extrabold uppercase tracking-widest sm:text-xs",
               eyebrowClassName ?? "text-[#111827]"
             )}
           >
@@ -201,7 +175,7 @@ export function SectionHeaderReveal({
         <div className="mt-1 overflow-hidden">
           <h2
             ref={titleRef}
-            className="text-2xl font-black tracking-tight text-[#111827] sm:text-3xl"
+            className="opacity-0 translate-y-6 text-2xl font-black tracking-tight text-[#111827] sm:text-3xl"
           >
             {renderTitle()}
           </h2>
@@ -209,7 +183,7 @@ export function SectionHeaderReveal({
       </div>
 
       {actionLabel && actionHref && (
-        <div ref={actionRef}>
+        <div ref={actionRef} className="opacity-0 translate-y-6">
           <Link
             href={actionHref}
             className="group relative inline-flex items-center gap-1.5 pb-1 text-sm font-extrabold text-[#111827] transition-colors duration-200 ease-out hover:text-[#DC2626] active:scale-[0.98]"

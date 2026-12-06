@@ -35,7 +35,8 @@ export function HeroSection({
   const subRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
   const credsRef = useRef<HTMLDivElement>(null);
-  const cutoutRef = useRef<HTMLDivElement>(null);
+  const parallaxWrapRef = useRef<HTMLDivElement>(null);
+  const cutoutInnerRef = useRef<HTMLDivElement>(null);
   const topBadgeRef = useRef<HTMLDivElement>(null);
   const bottomBadgeRef = useRef<HTMLDivElement>(null);
 
@@ -51,58 +52,80 @@ export function HeroSection({
     const ctx = gsap.context(() => {
       const lines = heroRef.current?.querySelectorAll("[data-hero-line]");
 
-      const tl = gsap.timeline({
-        defaults: { ease: "power3.out" },
-      });
-
+      // Calm, deliberate editorial load choreography
       if (kickerRef.current) {
-        tl.from(kickerRef.current, { y: 16, opacity: 0, duration: 0.45 });
+        gsap.fromTo(
+          kickerRef.current,
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.7, delay: 0.1, ease: "power2.out" }
+        );
       }
 
       if (lines && lines.length > 0) {
-        tl.from(
+        gsap.fromTo(
           lines,
+          { yPercent: 100, opacity: 0 },
           {
-            yPercent: 100,
-            opacity: 0,
-            duration: 0.58,
-            stagger: 0.09,
-          },
-          "-=0.22"
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.95,
+            stagger: 0.14,
+            delay: 0.18,
+            ease: "power3.out",
+          }
         );
       }
 
       if (highlightRef.current) {
-        tl.fromTo(
+        gsap.fromTo(
           highlightRef.current,
           { scaleX: 0 },
           {
             scaleX: 1,
             transformOrigin: "left center",
-            duration: 0.55,
+            duration: 0.85,
+            delay: 0.55,
             ease: "power2.out",
-          },
-          "-=0.28"
+          }
         );
       }
 
-      if (subRef.current) {
-        tl.from(subRef.current, { y: 16, opacity: 0, duration: 0.45 }, "-=0.35");
-      }
-
-      if (ctaRef.current) {
-        tl.from(ctaRef.current, { y: 14, opacity: 0, duration: 0.4 }, "-=0.3");
+      const subAndCta = [subRef.current, ctaRef.current].filter(Boolean);
+      if (subAndCta.length > 0) {
+        gsap.fromTo(
+          subAndCta,
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            delay: 0.45,
+            stagger: 0.12,
+            ease: "power2.out",
+          }
+        );
       }
 
       if (credsRef.current) {
-        tl.from(credsRef.current, { opacity: 0, duration: 0.4 }, "-=0.25");
+        gsap.fromTo(
+          credsRef.current,
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.75, delay: 0.65, ease: "power2.out" }
+        );
       }
 
-      if (cutoutRef.current) {
-        tl.from(
-          cutoutRef.current,
-          { y: 45, opacity: 0, duration: 0.7, ease: "power3.out" },
-          0.18
+      // Inner image entrance animation (separate from outer scroll parallax wrapper)
+      if (cutoutInnerRef.current) {
+        gsap.fromTo(
+          cutoutInnerRef.current,
+          { y: 36, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1.0,
+            delay: 0.35,
+            ease: "power3.out",
+          }
         );
       }
 
@@ -110,44 +133,53 @@ export function HeroSection({
         Boolean
       );
       if (badges.length > 0) {
-        tl.from(
+        gsap.fromTo(
           badges,
+          { scale: 0.9, opacity: 0 },
           {
-            scale: 0.84,
-            opacity: 0,
-            duration: 0.45,
-            stagger: 0.1,
-            ease: "back.out(1.7)",
-          },
-          "-=0.3"
+            scale: 1,
+            opacity: 1,
+            duration: 0.65,
+            delay: 0.7,
+            stagger: 0.12,
+            ease: "back.out(1.4)",
+          }
         );
       }
 
-      // Scrubbed scroll parallax as user scrolls past the hero
-      if (cutoutRef.current) {
-        gsap.to(cutoutRef.current, {
-          y: -18,
-          ease: "none",
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: 1.2,
-          },
-        });
+      // Gentle scroll parallax ONLY on outer wrapper starting strictly after top top
+      if (parallaxWrapRef.current) {
+        gsap.fromTo(
+          parallaxWrapRef.current,
+          { y: 0 },
+          {
+            y: -14,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: 1.2,
+            },
+          }
+        );
       }
 
       if (badges.length > 0) {
-        gsap.to(badges, {
-          y: 14,
-          ease: "none",
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: 1.2,
-          },
-        });
+        gsap.fromTo(
+          badges,
+          { y: 0 },
+          {
+            y: 12,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: 1.2,
+            },
+          }
+        );
       }
     }, heroRef);
 
@@ -252,7 +284,7 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* Right 5 Columns: Transparent Cutout Pedestal Frame + GSAP Parallax Badges */}
+          {/* Right 5 Columns: Flush-Bottom Pedestal Cutout + Separate Parallax Wrapper */}
           <div className="relative lg:col-span-5">
             {/* Top-Left Floating Credential Badge */}
             <div
@@ -265,8 +297,8 @@ export function HeroSection({
               </span>
             </div>
 
-            {/* Pedestal Frame (max-h-[340px] on mobile so face & headline both fit above fold) */}
-            <div className="relative overflow-hidden rounded-2xl border-2 border-[#111827] bg-[#FACC15] pt-3 pb-0 shadow-[6px_6px_0px_#111827] sm:pt-5 sm:shadow-[8px_8px_0px_#111827]">
+            {/* Yellow Pedestal Frame with Flush Bottom (pb-0) */}
+            <div className="relative flex items-end justify-center overflow-hidden rounded-2xl border-2 border-[#111827] bg-[#FACC15] pt-4 pb-0 shadow-[6px_6px_0px_#111827] sm:pt-6 sm:shadow-[8px_8px_0px_#111827]">
               {/* Diagonal Route-Map & Grid Backdrop */}
               <svg
                 aria-hidden="true"
@@ -292,24 +324,30 @@ export function HeroSection({
                 />
               </svg>
 
-              {/* Flush-Bottom Waist-Up Cutout Container */}
+              {/* Outer Scroll Parallax Wrapper */}
               <div
-                ref={cutoutRef}
-                className="relative mx-auto aspect-[4/4.2] max-h-[340px] w-full sm:max-h-none"
+                ref={parallaxWrapRef}
+                className="relative z-10 flex w-full items-end justify-center pb-0"
               >
-                <Image
-                  src={portraitSrc}
-                  alt="N-Route Vlogs Creator Portrait — Hardware & Software Engineer in Mumbai"
-                  fill
-                  priority
-                  unoptimized
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className={
-                    isCutout
-                      ? "object-contain object-bottom drop-shadow-[0_14px_24px_rgba(17,24,39,0.22)]"
-                      : "object-cover object-top drop-shadow-[0_14px_24px_rgba(17,24,39,0.22)]"
-                  }
-                />
+                {/* Inner Entrance-Animated Cutout Container */}
+                <div
+                  ref={cutoutInnerRef}
+                  className="flex w-full items-end justify-center pb-0"
+                >
+                  <Image
+                    src={portraitSrc}
+                    alt="N-Route Vlogs Creator Portrait — Hardware & Software Engineer in Mumbai"
+                    width={900}
+                    height={900}
+                    priority
+                    unoptimized
+                    className={
+                      isCutout
+                        ? "block h-auto max-h-[340px] w-auto max-w-full object-contain object-bottom drop-shadow-[0_14px_24px_rgba(17,24,39,0.22)] sm:max-h-none sm:w-full"
+                        : "block h-auto max-h-[340px] w-full object-cover object-top drop-shadow-[0_14px_24px_rgba(17,24,39,0.22)] sm:max-h-[420px]"
+                    }
+                  />
+                </div>
               </div>
             </div>
 

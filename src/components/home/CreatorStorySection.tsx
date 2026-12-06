@@ -47,98 +47,99 @@ export function CreatorStorySection() {
   const highlightRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !sectionRef.current
-    ) {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const beatCards = beatsWrapRef.current
+      ? Array.from(
+          beatsWrapRef.current.querySelectorAll<HTMLElement>("[data-story-beat]")
+        )
+      : [];
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      beatCards.forEach((el) => el.classList.remove("opacity-0", "translate-y-6"));
       return;
     }
 
     const ctx = gsap.context(() => {
       if (highlightRef.current) {
-        gsap.fromTo(
-          highlightRef.current,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            transformOrigin: "left center",
-            duration: 0.65,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 80%",
-              once: true,
-            },
-          }
-        );
+        gsap.set(highlightRef.current, {
+          scaleX: 0,
+          transformOrigin: "left center",
+        });
+        gsap.to(highlightRef.current, {
+          scaleX: 1,
+          duration: 0.75,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 86%",
+            once: true,
+          },
+        });
       }
 
       // Word-by-word scroll illumination (#9CA3AF -> #111827, opacity 0.22 -> 1)
       if (statementRef.current) {
         const words = statementRef.current.querySelectorAll("[data-story-word]");
         if (words.length > 0) {
-          gsap.fromTo(
-            words,
-            { opacity: 0.22, color: "#9CA3AF" },
-            {
-              opacity: 1,
-              color: "#111827",
-              stagger: 0.06,
-              ease: "none",
-              scrollTrigger: {
-                trigger: statementRef.current,
-                start: "top 85%",
-                end: "bottom 50%",
-                scrub: true,
-              },
-            }
-          );
+          gsap.set(words, { opacity: 0.22, color: "#9CA3AF" });
+          gsap.to(words, {
+            opacity: 1,
+            color: "#111827",
+            stagger: 0.06,
+            ease: "none",
+            scrollTrigger: {
+              trigger: statementRef.current,
+              start: "top 86%",
+              end: "bottom 52%",
+              scrub: true,
+            },
+          });
         }
       }
 
       // Vertical route line drawing smoothly along beats 01-03
       if (routeLineRef.current && beatsWrapRef.current) {
-        gsap.fromTo(
-          routeLineRef.current,
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            transformOrigin: "top center",
-            ease: "none",
-            scrollTrigger: {
-              trigger: beatsWrapRef.current,
-              start: "top 75%",
-              end: "bottom 60%",
-              scrub: true,
-            },
-          }
-        );
+        gsap.set(routeLineRef.current, {
+          scaleY: 0,
+          transformOrigin: "top center",
+        });
+        gsap.to(routeLineRef.current, {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: beatsWrapRef.current,
+            start: "top 78%",
+            end: "bottom 60%",
+            scrub: true,
+          },
+        });
       }
 
-      // Staggered beat cards + active yellow milestone dots lighting up on viewport center
-      if (beatsWrapRef.current) {
-        const beatCards =
-          beatsWrapRef.current.querySelectorAll("[data-story-beat]");
-        const dots = beatsWrapRef.current.querySelectorAll("[data-milestone-dot]");
+      // Flash-free staggered reveal starting from JSX opacity-0 translate-y-6
+      if (beatCards.length > 0) {
+        beatCards.forEach((el) => el.classList.remove("translate-y-6"));
+        gsap.set(beatCards, { y: 24 });
 
-        gsap.fromTo(
-          beatCards,
-          { y: 20, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.75,
-            stagger: 0.1,
-            ease: "power2.out",
-            immediateRender: false,
-            clearProps: "transform",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 90%",
-              once: true,
-            },
-          }
-        );
+        gsap.to(beatCards, {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: "power2.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 86%",
+            once: true,
+          },
+        });
+      }
+
+      if (beatsWrapRef.current) {
+        const dots =
+          beatsWrapRef.current.querySelectorAll("[data-milestone-dot]");
 
         dots.forEach((dot, idx) => {
           const card = beatCards[idx];
@@ -228,9 +229,8 @@ export function CreatorStorySection() {
               <article
                 key={beat.number}
                 data-story-beat
-                className="group relative flex h-full flex-col justify-between rounded-xl border border-gray-200 bg-[#FAF9F6] p-4 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-gray-900 hover:bg-white hover:shadow-[5px_5px_0px_#111827] sm:p-5"
+                className="opacity-0 translate-y-6 group relative flex h-full flex-col justify-between rounded-xl border border-gray-200 bg-[#FAF9F6] p-4 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-gray-900 hover:bg-white hover:shadow-[5px_5px_0px_#111827] sm:p-5"
               >
-                {/* Milestone Dot on Route Line (mobile & desktop vertical rhythm) */}
                 <span
                   data-milestone-dot
                   aria-hidden="true"

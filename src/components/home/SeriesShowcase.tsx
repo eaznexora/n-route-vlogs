@@ -24,36 +24,37 @@ export function SeriesShowcase() {
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !gridRef.current ||
-      !sectionRef.current
-    ) {
+    const section = sectionRef.current;
+    const grid = gridRef.current;
+    if (!section || !grid) return;
+
+    const cards = Array.from(
+      grid.querySelectorAll<HTMLElement>("[data-series-card]")
+    );
+    if (cards.length === 0) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      cards.forEach((el) => el.classList.remove("opacity-0", "translate-y-6"));
       return;
     }
 
     const ctx = gsap.context(() => {
-      const cards = gridRef.current?.querySelectorAll("[data-series-card]");
-      if (!cards || cards.length === 0) return;
+      cards.forEach((el) => el.classList.remove("translate-y-6"));
+      gsap.set(cards, { y: 24 });
 
-      gsap.fromTo(
-        cards,
-        { y: 20, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.75,
-          stagger: 0.1,
-          ease: "power2.out",
-          immediateRender: false,
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 90%",
-            once: true,
-          },
-        }
-      );
+      gsap.to(cards, {
+        opacity: 1,
+        y: 0,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: "power2.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 86%",
+          once: true,
+        },
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -88,7 +89,7 @@ export function SeriesShowcase() {
               <article
                 key={series.id}
                 data-series-card
-                className="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-200 ease-out hover:-translate-y-1 hover:border-gray-900 hover:shadow-[5px_5px_0px_#111827]"
+                className="opacity-0 translate-y-6 group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-200 ease-out hover:-translate-y-1 hover:border-gray-900 hover:shadow-[5px_5px_0px_#111827]"
               >
                 <span
                   aria-hidden="true"

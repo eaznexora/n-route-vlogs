@@ -27,35 +27,36 @@ export function Footer() {
   )}`;
 
   useEffect(() => {
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !columnsRef.current
-    ) {
+    const container = columnsRef.current;
+    if (!container) return;
+
+    const cols = Array.from(
+      container.querySelectorAll<HTMLElement>("[data-footer-col]")
+    );
+    if (cols.length === 0) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      cols.forEach((el) => el.classList.remove("opacity-0", "translate-y-6"));
       return;
     }
 
     const ctx = gsap.context(() => {
-      const cols = columnsRef.current?.querySelectorAll("[data-footer-col]");
-      if (!cols || cols.length === 0) return;
+      cols.forEach((el) => el.classList.remove("translate-y-6"));
+      gsap.set(cols, { y: 24 });
 
-      gsap.fromTo(
-        cols,
-        { y: 20, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.75,
-          stagger: 0.1,
-          ease: "power2.out",
-          immediateRender: false,
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: columnsRef.current,
-            start: "top 90%",
-            once: true,
-          },
-        }
-      );
+      gsap.to(cols, {
+        opacity: 1,
+        y: 0,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: "power2.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: container,
+          start: "top 88%",
+          once: true,
+        },
+      });
     }, columnsRef);
 
     return () => ctx.revert();
@@ -110,7 +111,7 @@ export function Footer() {
           className="mt-10 grid gap-8 sm:mt-12 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4"
         >
           {/* Column 1: Brand Bio + Socials */}
-          <div data-footer-col>
+          <div data-footer-col className="opacity-0 translate-y-6">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-[#111827] bg-[#FACC15] text-[#111827]">
                 <CarTaxiFront className="h-5 w-5" />
@@ -159,7 +160,7 @@ export function Footer() {
           </div>
 
           {/* Column 2: Explore Pages */}
-          <div data-footer-col>
+          <div data-footer-col className="opacity-0 translate-y-6">
             <h3 className="font-mono text-xs font-extrabold uppercase tracking-wider text-[#111827]">
               Explore Pages
             </h3>
@@ -208,7 +209,7 @@ export function Footer() {
           </div>
 
           {/* Column 3: Active Corridors */}
-          <div data-footer-col>
+          <div data-footer-col className="opacity-0 translate-y-6">
             <h3 className="font-mono text-xs font-extrabold uppercase tracking-wider text-[#111827]">
               Active Corridors
             </h3>
@@ -253,7 +254,7 @@ export function Footer() {
           </div>
 
           {/* Column 4: Creator Contact / Collaborations */}
-          <div data-footer-col>
+          <div data-footer-col className="opacity-0 translate-y-6">
             <h3 className="font-mono text-xs font-extrabold uppercase tracking-wider text-[#111827]">
               Creator &amp; Collabs
             </h3>
